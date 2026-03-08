@@ -1,2 +1,18 @@
 <h2>Contact</h2>
 <p>Send me an email at programmer@example.com</p>
+
+{{#if isSent}}
+	<p class='sent'>Message sent!</p>
+{{/if}}
+
+{{#if isError}}
+	<p class='error'>Please fill in all fields!</p>
+{{/if}}
+
+<form action='/contact/send-message' method='POST'>
+	<input type='text' name='author' placeholder='Your name' />
+	<input type='email' name='sender' placeholder='Your email' />
+	<input type='text' name='title' placeholder='Title' />
+	<textarea name='message' placeholder='Message'></textarea>
+	<button type='submit'>Send message</button>
+</form>
