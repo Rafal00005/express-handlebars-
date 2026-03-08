@@ -2,6 +2,9 @@ const express = require('express');
 const path = require('path');
 const hbs = require('express-handlebars');
 
+const multer = require('multer');
+const upload = multer();
+
 const app = express();
 
 app.engine(
@@ -43,13 +46,14 @@ app.get('/hello/:name', (req, res) => {
 	res.render('hello', { name: req.params.name });
 });
 
-app.post('/contact/send-message', (req, res) => {
+app.post('/contact/send-message', upload.single('file'), (req, res) => {
 	const { author, sender, title, message } = req.body;
+	const file = req.file;
 
-	if (!author || !sender || !title || !message) {
+	if (!author || !sender || !title || !message || !file) {
 		res.render('contact', { isError: true });
 	} else {
-		res.render('contact', { isSent: true });
+		res.render('contact', { isSent: true, fileName: file.originalname });
 	}
 });
 app.use((req, res) => {

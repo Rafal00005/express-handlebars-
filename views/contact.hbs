@@ -2,17 +2,29 @@
 <p>Send me an email at programmer@example.com</p>
 
 {{#if isSent}}
-	<p class='sent'>Message sent!</p>
+	<div class='isSent'>
+		<p>The message has been sent!</p>
+		<p>File {{fileName}} has been saved!</p>
+	</div>
 {{/if}}
 
 {{#if isError}}
-	<p class='error'>Please fill in all fields!</p>
+	<div class='isError'>Please fill in all fields!</div>
 {{/if}}
 
-<form action='/contact/send-message' method='POST'>
-	<input type='text' name='author' placeholder='Your name' />
-	<input type='email' name='sender' placeholder='Your email' />
-	<input type='text' name='title' placeholder='Title' />
-	<textarea name='message' placeholder='Message'></textarea>
+<form
+	action='/contact/send-message'
+	method='POST'
+	enctype='multipart/form-data'
+>
+	<label>Your name:
+		<input type='text' name='author' placeholder='Your name' /></label>
+	<label>Your email:
+		<input type='email' name='sender' placeholder='Your email' /></label>
+	<label>Title: <input type='text' name='title' placeholder='Title' /></label>
+	<label>Project design:
+		<input type='file' name='file' accept='.png,.jpg,.jpeg,.gif' /></label>
+	<label>Message:
+		<textarea name='message' placeholder='Message'></textarea></label>
 	<button type='submit'>Send message</button>
 </form>
